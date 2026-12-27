@@ -766,8 +766,33 @@ async function tick(state) {
       `entry=${structure.entryPremiumPerUnit.toFixed(2)} ratio=${ratio.toFixed(2)}`);
     if (ratio >= TAKE_PROFIT) {
       await closeStructure(state, key, structure, positionsBySymbol, 'take-profit');
-    } else if (ratio <= CUT_LOSS) {
+      continue;
+    }
+    if (ratio <= CUT_LOSS) {
       await closeStructure(state, key, structure, positionsBySymbol, 'cut-loss');
+      continue;
+    }
+    // Signal flip: the move that justified the premium has reversed. Leave
+    // while the structure still holds most of its value instead of waiting
+    // for the -40% cut; a structure already well in profit keeps its trail.
+    if (ratio < 1.1) {
+      try {
+        if (structure.venue === 'us') {
+          const sig = await usSignal(structure.underlying);
+          const against = structure.type === 'call' ? sig.score < -0.3 : sig.score > 0.3;
+          if (against) {
+            await closeStructure(state, key, structure, positionsBySymbol, 'signal-flip');
+          }
+        } else {
+          const pic = await cryptoSignal(`${structure.underlying}-USD`);
+          const against = structure.type === 'call' ? pic.ret4h < -0.6 : pic.ret4h > 0.6;
+          if (against) {
+            await closeStructure(state, key, structure, positionsBySymbol, 'signal-flip');
+          }
+        }
+      } catch (err) {
+        log('signal-flip check failed:', err.message);
+      }
     }
   }
   saveState(state);
