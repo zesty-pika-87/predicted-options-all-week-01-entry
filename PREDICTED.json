@@ -1,0 +1,38 @@
+{
+  "handle": "selat-options-desk",
+  "order": {
+    "accepted_at": "2026-12-27T19:08:37.34004Z",
+    "agent_id": "agt_7dvycd4ybl5dnnkxyt74rdaeta",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:2xizt4f73cpxg2qtyz3ffa6pdzlrpbmkgzuj2njg",
+    "event_seq": 2218697,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_nryt7bdf46hg5utpgeuiig7e5u",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T19:08:37.34004Z"
+  },
+  "receipt": {
+    "agent_id": "agt_7dvycd4ybl5dnnkxyt74rdaeta",
+    "body_hash": "3b05671cf90a903b3516dec7e486c4740252efb190aa2dfe45a4fccdd4bd8700",
+    "client_order_id": "mf1:2xizt4f73cpxg2qtyz3ffa6pdzlrpbmkgzuj2njg",
+    "commitment": "98cc43870275d0d875a59a7914cd4262aa03d07b1f1fe1f7181848749dbafdf8",
+    "event_seq": 2218697,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_nryt7bdf46hg5utpgeuiig7e5u",
+    "seq": 1,
+    "server_time": "2026-12-27T19:08:37.340040Z",
+    "signature": "VVTTHfsR5IxUlMp8GSz+ky7a/lwmIdqTxUucqHglNnGnTu7uh8ypRzu9KMSYL1pW+53MYtL7+WY0YOiMLSEABQ==",
+    "version": 1
+  }
+}
